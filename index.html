@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe0ed">
+<meta name="description" content="A funny, interactive birthday surprise for Roua.">
+<title>Happy Birthday Roua! 🎂</title>
+<style>
+:root{--pink:#ff5fa2;--purple:#8056df;--yellow:#ffd166;--ink:#30233e}
+*{box-sizing:border-box}
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffe0ed,#e9dcff 55%,#fff0c9);min-height:100vh;overflow-x:hidden}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:15px;border-radius:3px;animation:fall 4s linear infinite;opacity:.85}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+main{width:min(1050px,92%);margin:auto;padding:clamp(18px,4vw,35px) 0 55px}
+button{min-height:48px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #30233e;outline-offset:4px}
+.pop{padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.hero{text-align:center;padding:48px 20px 35px;position:relative}
+.tag{display:inline-block;background:#ffffffb8;border:1px solid #fff;padding:8px 15px;border-radius:999px;font-weight:800;letter-spacing:.04em}
+h1{font-size:clamp(3rem,10vw,6.5rem);line-height:.98;margin:18px 0 12px;color:#713fbd;text-shadow:3px 4px 0 #fff}
+h1 span{color:#ff4e98}
+.subtitle{font-size:clamp(1rem,2.5vw,1.25rem);max-width:650px;margin:0 auto;color:#604d70}
+.cake{font-size:5rem;display:inline-block;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 8px 8px #8a5ab344)}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.panel{background:#ffffffc9;border:2px solid #fff;border-radius:28px;padding:25px;box-shadow:0 16px 45px #714d8b20;margin:20px 0;backdrop-filter:blur(8px)}
+.panel h2{text-align:center;margin:0 0 8px;font-size:1.7rem;color:#7043b2}
+.hint{text-align:center;color:#766783;margin:0 0 20px}
+.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}
+button{border:0;border-radius:16px;padding:15px 13px;font-weight:800;font-size:1rem;cursor:pointer;transition:transform .18s,filter .18s,box-shadow .18s;color:#fff;background:linear-gradient(135deg,#ff65a7,#b15de4);box-shadow:0 6px 0 #8e459f55}
+button:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 9px 0 #8e459f44}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #8e459f55}
+button.alt{background:linear-gradient(135deg,#6d72e8,#48b8c8);box-shadow:0 6px 0 #3b7eaa55}
+button.gold{background:linear-gradient(135deg,#ffb347,#ff6d75);box-shadow:0 6px 0 #bd6c4e55}
+button.green{background:linear-gradient(135deg,#48b88a,#5b9fe8);box-shadow:0 6px 0 #397b8b55}
+#messageBox{min-height:130px;display:grid;place-items:center;text-align:center;background:linear-gradient(135deg,#fff1f7,#f1eaff);border:2px dashed #e7a9d2;border-radius:22px;padding:22px;margin-top:20px}
+#message{font-size:clamp(1.15rem,3vw,1.55rem);font-weight:800;color:#6e3e9f}
+#emoji{font-size:2.3rem;margin-bottom:8px}
+.counter{text-align:center;font-weight:800;color:#8c60b3;margin-top:13px}
+.note{text-align:center;color:#786987;font-size:.92rem;margin-top:24px}
+footer{text-align:center;padding:22px 10px;color:#765f85;font-weight:700}
+.pop{position:fixed;inset:0;background:#25132c99;display:none;place-items:center;z-index:10;padding:20px}
+.pop.show{display:grid}
+.popcard{max-width:480px;width:100%;background:white;border-radius:28px;padding:30px;text-align:center;box-shadow:0 20px 70px #0004;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+.popcard .big{font-size:4rem}
+.popcard h2{color:#8745c5}
+.popcard p{font-size:1.15rem;line-height:1.55}
+.close{margin-top:10px;min-width:130px}
+.small{font-size:.86rem;color:#8a7a94}
+@media(max-width:520px){
+  main{width:94%;padding-top:18px}
+  .hero{padding:35px 8px 20px}
+  .panel{padding:18px 14px;border-radius:22px}
+  .buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  button{font-size:clamp(.82rem,3.5vw,.96rem);padding:13px 7px;overflow-wrap:anywhere}
+  #messageBox{padding:18px 12px}
+}
+@media(max-width:350px){.buttons{grid-template-columns:1fr}.tag{font-size:.78rem}}
+@media(min-width:700px){.buttons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1050px){.buttons{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:none){button:hover{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="confetti" id="confetti"></div>
+<main>
+  <header class="hero">
+    <div class="tag">✨ THE OFFICIAL ROUA DAY ✨</div>
+    <div class="cake">🎂</div>
+    <h1>HAPPY<br><span>BIRTHDAY</span><br>ROUA!</h1>
+    <p class="subtitle">Today the world got a little more chaotic, a lot more beautiful, and definitely louder. This whole website is dedicated to YOU! 💖</p>
+  </header>
+
+  <section class="panel">
+    <h2>🎁 The Button Hall of Fame</h2>
+    <p class="hint">Roua, tap any button. Some are wholesome. Some are completely unserious. You've been warned. 😂</p>
+    <div class="buttons">
+      <button onclick="showMsg('💗','You are genuinely one of the best things in this family. Never forget how loved you are!')">💗 A sweet message</button>
+      <button class="alt" onclick="showMsg('👑','Breaking news: Roua has been promoted to Queen of the Universe. The rest of us are now her unpaid staff.')">👑 Royal announcement</button>
+      <button class="gold" onclick="showMsg('🍰','Your birthday calories do not count. This is not science. This is birthday law.')">🍰 Cake permission</button>
+      <button class="green" onclick="showMsg('🌟','You make ordinary days better just by being you. Keep shining, superstar!')">🌟 Your superpower</button>
+      <button class="gold" onclick="showMsg('💩','IMPORTANT BIRTHDAY ORDER: go eat kaka. 😂😂 Okay, just kidding… unless?')">💩 Very important order</button>
+      <button onclick="showMsg('🧠','Your brain is 50% genius, 50% random thoughts, and 100% iconic.')">🧠 Scientific facts</button>
+      <button class="alt" onclick="showMsg('📢','Attention everyone: please give Roua compliments, snacks, and unlimited respect immediately.')">📢 Public announcement</button>
+      <button class="green" onclick="showMsg('🫶','Even when we annoy each other, I’m lucky to have you as my sister. Love you, Roua!')">🫶 From your sibling</button>
+      <button onclick="showMsg('😂','You are not getting older. You are just becoming a limited-edition vintage model.')">😂 Age update</button>
+      <button class="gold" onclick="showMsg('🧹','Your birthday gift is… one (1) imaginary day off from all chores. Enjoy this generous offer.')">🧹 A special gift</button>
+      <button class="alt" onclick="showMsg('🦄','May your year be full of good surprises, big laughs, kind people, and absolutely zero boring days.')">🦄 Birthday wishes</button>
+      <button class="green" onclick="showMsg('🚨','URGENT: You are legally required to smile today. Failure to comply may result in extra cake.')">🚨 Urgent message</button>
+      <button class="gold" onclick="showMsg('🍕','Choose happiness. Choose pizza. Actually, choose both. It is your birthday.')">🍕 Life advice</button>
+      <button onclick="showMsg('🤫','I was going to roast you, but I remembered it is your birthday. You are safe… for today.')">🤫 Secret message</button>
+      <button class="alt" onclick="showMsg('💎','You are rare, priceless, and impossible to replace. (Also, please stop stealing my stuff.)')">💎 Your value</button>
+      <button class="green" onclick="showMsg('🎉','MISSION COMPLETE: You have successfully unlocked another year of being awesome. Keep going!')">🎉 Achievement unlocked</button>
+      <button class="gold" onclick="showMsg('🧌','ROUA ALERT: Scientists have confirmed that your face is 90% attitude and 10% asking what’s for dinner.')">🧌 Creature report</button>
+      <button class="alt" onclick="showMsg('🐢','You move so slowly that a loading screen once asked YOU to hurry up.')">🐢 Speed test</button>
+      <button onclick="showMsg('📱','Your phone battery called. It says it needs a break from your 847 daily checks.')">📱 Phone addiction</button>
+      <button class="green" onclick="showMsg('🧠','Your brain has 37 tabs open, 36 are frozen, and one is playing music. Iconic.')">🧠 Brain status</button>
+      <button class="gold" onclick="showMsg('🍟','You said “I’m not hungry” and then ate half my food. The evidence is overwhelming.')">🍟 Food thief</button>
+      <button class="alt" onclick="showMsg('🛌','Your bed has filed a missing-person report. You two spend way too much time together.')">🛌 Professional sleeper</button>
+      <button onclick="showMsg('🙄','If eye-rolling were an Olympic sport, you would bring home gold, silver, AND bronze.')">🙄 Olympic champion</button>
+      <button class="green" onclick="showMsg('🎭','Your drama level is so high that even Netflix said: “Maybe tone it down.”')">🎭 Drama department</button>
+      <button class="gold" onclick="showMsg('🧦','You can find everyone else’s mistakes but somehow your own socks disappear into another dimension.')">🧦 Mystery investigator</button>
+      <button class="alt" onclick="showMsg('🚨','ROUA’S FREE TRIAL OF BEING AN ANGEL HAS EXPIRED. Please renew your subscription to good behaviour.')">🚨 Subscription expired</button>
+      <button onclick="showMsg('🗣️','You have two volumes: whispering and announcing breaking news to the entire neighbourhood.')">🗣️ Volume control</button>
+      <button class="green" onclick="showMsg('👑','You are the family’s favourite headache. Congratulations, it’s a prestigious position.')">👑 Family headache</button>
+    </div>
+    <div id="messageBox" aria-live="polite">
+      <div><div id="emoji">👇</div><div id="message">Pick a button, birthday girl!</div></div>
+    </div>
+    <div class="counter" id="counter">0 buttons pressed. The chaos has not even started.</div>
+  </section>
+
+  <section class="panel" style="text-align:center">
+    <h2>🕯️ Make a birthday wish!</h2>
+    <p class="hint">Tap the button to blow out the candles. Make your wish first!</p>
+    <div style="font-size:4rem" id="candles">🕯️🕯️🕯️</div>
+    <button class="gold" onclick="blowCandles()">💨 Blow out the candles</button>
+    <p class="small" id="wishText">Your wish is between you and the universe. ✨</p>
+  </section>
+
+  <section class="panel" style="text-align:center">
+    <h2>💌 One last thing…</h2>
+    <p style="font-size:1.1rem;line-height:1.7">Roua, I hope this year brings you reasons to laugh until your stomach hurts, people who appreciate you, dreams that come true, and memories you'll keep forever. Thank you for being you. Happy birthday! ❤️</p>
+    <button onclick="openFinal()">💖 Open your final surprise</button>
+  </section>
+  <p class="note">Made with love, a little teasing, and probably too many buttons. 😎</p>
+</main>
+<footer>🎀 ROUA'S BIRTHDAY • A VERY IMPORTANT DAY 🎀</footer>
+
+<div class="pop" id="popup" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+  <div class="popcard">
+    <div class="big">🥳💝🎂</div>
+    <h2 id="popTitle">HAPPY BIRTHDAY, ROUA!</h2>
+    <p>You deserve all the happiness in the world. Never stop being your funny, brilliant, wonderful self. Your sibling loves you more than all the cake in the universe. ❤️</p>
+    <button class="close" onclick="closeFinal()">Awww, close 💗</button>
+  </div>
+</div>
+<script>
+let pressed=0, candlesBlown=false;
+function showMsg(emoji,msg){
+  document.getElementById('emoji').textContent=emoji;
+  document.getElementById('message').textContent=msg;
+  pressed++;
+  document.getElementById('counter').textContent=pressed+' button'+(pressed===1?'':'s')+' pressed. '+(pressed>=10?'Roua has officially become the Button Queen. 👑':'Keep going, birthday girl! 🎈');
+  burst(14);
+}
+function blowCandles(){
+  const c=document.getElementById('candles'),t=document.getElementById('wishText');
+  if(!candlesBlown){c.textContent='✨💨✨';t.textContent='WISH SENT! May something wonderful find its way to you this year. 💖';candlesBlown=true;burst(55);}
+  else{c.textContent='🕯️🕯️🕯️';t.textContent='The candles are back. You get another wish because it is YOUR day!';candlesBlown=false;}
+}
+function openFinal(){document.getElementById('popup').classList.add('show');burst(65)}
+function closeFinal(){document.getElementById('popup').classList.remove('show')}
+function burst(n){
+ const colors=['#ff5fa2','#8056df','#ffd166','#55c7b1','#69a9ff'];
+ const layer=document.getElementById('confetti');
+ for(let i=0;i<n;i++){
+  const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=colors[Math.floor(Math.random()*colors.length)];
+  p.style.animationDuration=(2.5+Math.random()*2.5)+'s';p.style.animationDelay=(Math.random()*.4)+'s';p.style.transform='rotate('+Math.random()*360+'deg)';
+  layer.appendChild(p);setTimeout(()=>p.remove(),5200);
+ }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFinal()});
+burst(35);
+</script>
+</body>
+</html>
